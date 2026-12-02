@@ -1,7 +1,7 @@
 # Galley
 
 > [!WARNING]  
-> This is a mainly AI Generate Project original intended to test Gemini's new models.
+> This is a mainly AI Generated Project originaly intended to test Gemini's new models.
 > It matured enough for me to actually use it, but expect issues
 
 A native GNOME split-view **Typst** editor built in Vala with GTK 4 and Libadwaita, following the GNOME Human Interface Guidelines.
