@@ -1,0 +1,48 @@
+# Meson / Ninja build directories
+/build/
+/builddir/
+/_build/
+/out/
+compile_commands.json
+.ninja_deps
+.ninja_log
+
+# Flatpak & GNOME Builder
+/.flatpak-builder/
+/flatpak_app/
+/repo/
+*.flatpak
+
+# Compiled binaries, objects & GLib/Vala artifacts
+*.o
+*.a
+*.so
+*.so.*
+*.lo
+*.la
+*.stamp
+*.gir
+*.typelib
+gschemas.compiled
+core
+vgcore.*
+
+# Subprojects (keep wrap files if added)
+/subprojects/*/
+!/subprojects/*.wrap
+/subprojects/packagecache/
+
+# Editor, IDE & OS files
+.vscode/
+.idea/
+.cache/
+*~
+*.swp
+*.swo
+*.bak
+.DS_Store
+Thumbs.db
+
+# AI / agent tooling
+/skills/
+/.gemini/

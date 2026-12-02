@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.14"/>
+  <requires lib="Adw" version="1.8"/>
+
+  <template class="GalleyPreferencesDialog" parent="AdwPreferencesDialog">
+    <property name="title" translatable="yes">Preferences</property>
+    <property name="search-enabled">True</property>
+
+    <child>
+      <object class="AdwPreferencesPage">
+        <property name="title" translatable="yes">Editor</property>
+        <property name="icon-name">document-edit-symbolic</property>
+
+        <child>
+          <object class="AdwPreferencesGroup">
+            <property name="title" translatable="yes">Appearance</property>
+
+            <child>
+              <object class="AdwComboRow" id="color_scheme_row">
+                <property name="title" translatable="yes">Color Scheme</property>
+                <property name="subtitle" translatable="yes">Follow system style or force light/dark mode</property>
+                <property name="model">
+                  <object class="GtkStringList">
+                    <items>
+                      <item translatable="yes">Follow System</item>
+                      <item translatable="yes">Light</item>
+                      <item translatable="yes">Dark</item>
+                    </items>
+                  </object>
+                </property>
+              </object>
+            </child>
+
+            <child>
+              <object class="AdwComboRow" id="style_scheme_row">
+                <property name="title" translatable="yes">Syntax Theme</property>
+                <property name="subtitle" translatable="yes">Color scheme used for Typst syntax highlighting</property>
+              </object>
+            </child>
+
+            <child>
+              <object class="AdwSwitchRow" id="use_system_font_row">
+                <property name="title" translatable="yes">Use System Font</property>
+                <property name="subtitle" translatable="yes">Use the default system monospace font</property>
+              </object>
+            </child>
+
+            <child>
+              <object class="AdwActionRow" id="custom_font_row">
+                <property name="title" translatable="yes">Custom Font</property>
+                <child type="suffix">
+                  <object class="GtkFontDialogButton" id="custom_font_button">
+                    <property name="valign">center</property>
+                    <property name="use-font">True</property>
+                    <property name="use-size">True</property>
+                    <property name="dialog">
+                      <object class="GtkFontDialog"/>
+                    </property>
+                  </object>
+                </child>
+              </object>
+            </child>
+          </object>
+        </child>
+
+        <child>
+          <object class="AdwPreferencesGroup">
+            <property name="title" translatable="yes">Editing</property>
+
+            <child>
+              <object class="AdwSwitchRow" id="show_line_numbers_row">
+                <property name="title" translatable="yes">Line Numbers</property>
+                <property name="subtitle" translatable="yes">Display line numbers in the gutter</property>
+              </object>
+            </child>
+
+            <child>
+              <object class="AdwSwitchRow" id="highlight_current_line_row">
+                <property name="title" translatable="yes">Highlight Current Line</property>
+              </object>
+            </child>
+
+            <child>
+              <object class="AdwSwitchRow" id="wrap_text_row">
+                <property name="title" translatable="yes">Wrap Text</property>
+                <property name="subtitle" translatable="yes">Wrap long lines to fit the editor width</property>
+              </object>
+            </child>
+
+            <child>
+              <object class="AdwSpinRow" id="tab_width_row">
+                <property name="title" translatable="yes">Spaces per Tab</property>
+                <property name="adjustment">
+                  <object class="GtkAdjustment">
+                    <property name="lower">1</property>
+                    <property name="upper">8</property>
+                    <property name="step-increment">1</property>
+                    <property name="value">2</property>
+                  </object>
+                </property>
+              </object>
+            </child>
+
+            <child>
+              <object class="AdwSwitchRow" id="insert_spaces_row">
+                <property name="title" translatable="yes">Insert Spaces Instead of Tabs</property>
+              </object>
+            </child>
+          </object>
+        </child>
+      </object>
+    </child>
+
+    <child>
+      <object class="AdwPreferencesPage">
+        <property name="title" translatable="yes">Assistance</property>
+        <property name="icon-name">tools-check-spelling-symbolic</property>
+
+        <child>
+          <object class="AdwPreferencesGroup">
+            <property name="title" translatable="yes">Auto-Completion</property>
+
+            <child>
+              <object class="AdwSwitchRow" id="auto_completion_row">
+                <property name="title" translatable="yes">Interactive Auto-Completion</property>
+                <property name="subtitle" translatable="yes">Suggest Typst functions, snippets, math symbols, labels, and words</property>
+              </object>
+            </child>
+          </object>
+        </child>
+
+        <child>
+          <object class="AdwPreferencesGroup">
+            <property name="title" translatable="yes">Spell Checking</property>
+
+            <child>
+              <object class="AdwSwitchRow" id="spell_check_row">
+                <property name="title" translatable="yes">Check Spelling</property>
+                <property name="subtitle" translatable="yes">Underline misspelled prose while skipping code and math</property>
+              </object>
+            </child>
+
+            <child>
+              <object class="AdwExpanderRow" id="spell_languages_row">
+                <property name="title" translatable="yes">Languages</property>
+                <property name="subtitle" translatable="yes">Select one or more dictionaries to check simultaneously</property>
+              </object>
+            </child>
+          </object>
+        </child>
+
+        <child>
+          <object class="AdwPreferencesGroup">
+            <property name="title" translatable="yes">Live Preview</property>
+
+            <child>
+              <object class="AdwSwitchRow" id="invert_preview_row">
+                <property name="title" translatable="yes">Invert Preview Colors</property>
+                <property name="subtitle" translatable="yes">Render dark pages in the PDF preview</property>
+              </object>
+            </child>
+          </object>
+        </child>
+      </object>
+    </child>
+  </template>
+</interface>

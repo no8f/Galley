@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<snippets _group="Typst">
+  <snippet _name="Page Setup" trigger="page" _description="Configure page paper size, margins, and numbering">
+    <text languages="typst;"><![CDATA[#set page(
+  paper: "${1:a4}",
+  margin: ${2:2.5cm},
+  numbering: "${3:1 / 1}",
+)
+$0]]></text>
+  </snippet>
+
+  <snippet _name="Text Style" trigger="settext" _description="Set default document font and size">
+    <text languages="typst;"><![CDATA[#set text(
+  font: "${1:Libertinus Serif}",
+  size: ${2:11pt},
+  lang: "${3:en}",
+)
+$0]]></text>
+  </snippet>
+
+  <snippet _name="Heading Numbering" trigger="setheading" _description="Enable section heading numbering">
+    <text languages="typst;"><![CDATA[#set heading(numbering: "${1:1.1}")
+$0]]></text>
+  </snippet>
+
+  <snippet _name="Figure" trigger="figure" _description="Insert a figure with caption and label">
+    <text languages="typst;"><![CDATA[#figure(
+  ${1:image("path/to/image.png", width: 80%)},
+  caption: [${2:Figure caption}],
+) <fig-${3:label}>
+$0]]></text>
+  </snippet>
+
+  <snippet _name="Table" trigger="table" _description="Insert a structured table with header">
+    <text languages="typst;"><![CDATA[#table(
+  columns: (${1:auto, 1fr, 1fr}),
+  inset: 8pt,
+  align: horizon,
+  table.header([*${2:Column 1}*], [*${3:Column 2}*], [*${4:Column 3}*]),
+  [${5:Cell 1}], [${6:Cell 2}], [${7:Cell 3}],
+)
+$0]]></text>
+  </snippet>
+
+  <snippet _name="Grid" trigger="grid" _description="Insert a layout grid">
+    <text languages="typst;"><![CDATA[#grid(
+  columns: (${1:1fr, 1fr}),
+  gutter: ${2:1em},
+  [${3:Left column}],
+  [${4:Right column}],
+)
+$0]]></text>
+  </snippet>
+
+  <snippet _name="Columns" trigger="columns" _description="Multi-column layout block">
+    <text languages="typst;"><![CDATA[#columns(${1:2}, gutter: ${2:1.5em})[
+  ${3:Content}
+]
+$0]]></text>
+  </snippet>
+
+  <snippet _name="Align" trigger="align" _description="Align content horizontally or vertically">
+    <text languages="typst;"><![CDATA[#align(${1:center})[
+  ${2:Content}
+]
+$0]]></text>
+  </snippet>
+
+  <snippet _name="Callout Block" trigger="callout" _description="Styled callout box">
+    <text languages="typst;"><![CDATA[#block(
+  fill: luma(245),
+  stroke: (left: 3pt + rgb("#239dad")),
+  inset: 12pt,
+  radius: 4pt,
+  width: 100%,
+)[
+  *${1:Note}:* ${2:Your callout text here.}
+]
+$0]]></text>
+  </snippet>
+
+  <snippet _name="Display Equation" trigger="eq" _description="Insert a numbered display math equation">
+    <text languages="typst;"><![CDATA[#math.equation(block: true, numbering: "(1)")[
+  ${1:E = m c^2}
+] <eq-${2:label}>
+$0]]></text>
+  </snippet>
+
+  <snippet _name="Image" trigger="image" _description="Insert an image">
+    <text languages="typst;"><![CDATA[#image("${1:image.png}", width: ${2:80%})$0]]></text>
+  </snippet>
+
+  <snippet _name="Link" trigger="link" _description="Insert a hyperlink">
+    <text languages="typst;"><![CDATA[#link("${1:https://typst.app}")[${2:Typst}]$0]]></text>
+  </snippet>
+
+  <snippet _name="Quote" trigger="quote" _description="Insert a block quote with attribution">
+    <text languages="typst;"><![CDATA[#quote(block: true, attribution: [${1:Author}])[
+  ${2:Quotation text}
+]
+$0]]></text>
+  </snippet>
+
+  <snippet _name="Outline" trigger="outline" _description="Insert a table of contents">
+    <text languages="typst;"><![CDATA[#outline(title: [${1:Contents}], indent: auto)
+$0]]></text>
+  </snippet>
+
+  <snippet _name="Let Binding" trigger="let" _description="Define a Typst variable or function">
+    <text languages="typst;"><![CDATA[#let ${1:name}(${2:arg}) = {
+  ${3:body}
+}
+$0]]></text>
+  </snippet>
+
+  <snippet _name="Show Rule" trigger="show" _description="Customize element styling with a show rule">
+    <text languages="typst;"><![CDATA[#show ${1:heading}: it => {
+  ${2:it}
+}
+$0]]></text>
+  </snippet>
+
+  <snippet _name="For Loop" trigger="for" _description="Iterate over items in Typst">
+    <text languages="typst;"><![CDATA[#for ${1:item} in ${2:items} [
+  ${3:#item}
+]
+$0]]></text>
+  </snippet>
+
+  <snippet _name="If Condition" trigger="if" _description="Conditional content in Typst">
+    <text languages="typst;"><![CDATA[#if ${1:condition} [
+  ${2:True branch}
+] else [
+  ${3:False branch}
+]
+$0]]></text>
+  </snippet>
+
+  <snippet _name="Import Package" trigger="import" _description="Import a Typst Universe package or local module">
+    <text languages="typst;"><![CDATA[#import "${1:@preview/package:0.1.0}": ${2:*}
+$0]]></text>
+  </snippet>
+
+  <snippet _name="Code Block" trigger="code" _description="Insert a fenced syntax-highlighted code block">
+    <text languages="typst;"><![CDATA[```${1:python}
+${2:print("Hello, Typst!")}
+```
+$0]]></text>
+  </snippet>
+</snippets>

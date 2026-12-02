@@ -1,0 +1,427 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<language id="typst" name="Typst" version="2.0" _section="Markup">
+  <metadata>
+    <property name="mimetypes">text/x-typst;text/typst</property>
+    <property name="globs">*.typ</property>
+    <property name="line-comment-start">//</property>
+    <property name="block-comment-start">/*</property>
+    <property name="block-comment-end">*/</property>
+  </metadata>
+
+  <styles>
+    <style id="comment"       name="Comment"       map-to="def:comment"/>
+    <style id="heading"       name="Heading"       map-to="def:heading"/>
+    <style id="strong"        name="Strong"        map-to="def:strong-emphasis"/>
+    <style id="emphasis"      name="Emphasis"      map-to="def:emphasis"/>
+    <style id="raw-inline"    name="Inline Raw"    map-to="def:inline-code"/>
+    <style id="raw-block"     name="Raw Block"     map-to="def:preformatted-section"/>
+    <style id="math"          name="Math"          map-to="def:special-constant"/>
+    <style id="math-delim"    name="Math Delimiter" map-to="def:operator"/>
+    <style id="math-symbol"   name="Math Symbol"   map-to="def:identifier"/>
+    <style id="keyword"       name="Keyword"       map-to="def:keyword"/>
+    <style id="function"      name="Function"      map-to="def:function"/>
+    <style id="builtin"       name="Built-in"      map-to="def:builtin"/>
+    <style id="string"        name="String"        map-to="def:string"/>
+    <style id="number"        name="Number"        map-to="def:floating-point"/>
+    <style id="boolean"       name="Boolean"       map-to="def:boolean"/>
+    <style id="label"         name="Label"         map-to="def:preprocessor"/>
+    <style id="reference"     name="Reference"     map-to="def:link-destination"/>
+    <style id="link"          name="URL"           map-to="def:underlined"/>
+    <style id="escape"        name="Escape"        map-to="def:special-char"/>
+    <style id="list-marker"   name="List Marker"   map-to="def:list-marker"/>
+    <style id="term-marker"   name="Term Marker"   map-to="def:keyword"/>
+    <style id="operator"      name="Operator"      map-to="def:operator"/>
+    <style id="hash"          name="Code Prefix"   map-to="def:preprocessor"/>
+  </styles>
+
+  <definitions>
+    <define-regex id="ident">[_\p{L}][_\-\p{L}\p{N}]*</define-regex>
+
+    <!-- Comments (spell-checked, excluded from prose word count via class="comment") -->
+    <context id="line-comment" style-ref="comment" end-at-line-end="true" class="comment" class-disabled="no-spell-check">
+      <start>//</start>
+      <include>
+        <context ref="def:in-comment"/>
+      </include>
+    </context>
+
+    <context id="block-comment" style-ref="comment" class="comment" class-disabled="no-spell-check">
+      <start>/\*</start>
+      <end>\*/</end>
+      <include>
+        <context ref="block-comment"/>
+        <context ref="def:in-comment"/>
+      </include>
+    </context>
+
+    <!-- Escapes -->
+    <context id="escape" style-ref="escape" class="no-spell-check">
+      <match>\\(u\{[0-9a-fA-F]+\}|.)</match>
+    </context>
+
+    <!-- Strings -->
+    <context id="string" style-ref="string" class="string no-spell-check">
+      <start>"</start>
+      <end>"</end>
+      <include>
+        <context style-ref="escape">
+          <match>\\(u\{[0-9a-fA-F]+\}|[\\ntr"])</match>
+        </context>
+      </include>
+    </context>
+
+    <!-- Numbers & Typst units -->
+    <context id="number" style-ref="number" class="no-spell-check">
+      <match>\b(0x[0-9a-fA-F]+|0o[0-7]+|0b[01]+|[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]+)?)(pt|mm|cm|in|em|fr|deg|rad|%)?\b</match>
+    </context>
+
+    <!-- Booleans & Constants -->
+    <context id="boolean" style-ref="boolean" class="no-spell-check">
+      <keyword>true</keyword>
+      <keyword>false</keyword>
+      <keyword>none</keyword>
+      <keyword>auto</keyword>
+    </context>
+
+    <!-- Keywords in code mode -->
+    <context id="code-keywords" style-ref="keyword" class="no-spell-check">
+      <keyword>let</keyword>
+      <keyword>set</keyword>
+      <keyword>show</keyword>
+      <keyword>import</keyword>
+      <keyword>include</keyword>
+      <keyword>context</keyword>
+      <keyword>if</keyword>
+      <keyword>else</keyword>
+      <keyword>for</keyword>
+      <keyword>while</keyword>
+      <keyword>in</keyword>
+      <keyword>not</keyword>
+      <keyword>and</keyword>
+      <keyword>or</keyword>
+      <keyword>return</keyword>
+      <keyword>break</keyword>
+      <keyword>continue</keyword>
+      <keyword>as</keyword>
+    </context>
+
+    <!-- Built-in functions -->
+    <context id="code-builtins" style-ref="builtin" class="no-spell-check">
+      <keyword>align</keyword>
+      <keyword>bibliography</keyword>
+      <keyword>block</keyword>
+      <keyword>box</keyword>
+      <keyword>calc</keyword>
+      <keyword>circle</keyword>
+      <keyword>cite</keyword>
+      <keyword>colbreak</keyword>
+      <keyword>color</keyword>
+      <keyword>columns</keyword>
+      <keyword>counter</keyword>
+      <keyword>datetime</keyword>
+      <keyword>document</keyword>
+      <keyword>ellipse</keyword>
+      <keyword>emph</keyword>
+      <keyword>enum</keyword>
+      <keyword>figure</keyword>
+      <keyword>footnote</keyword>
+      <keyword>gradient</keyword>
+      <keyword>grid</keyword>
+      <keyword>h</keyword>
+      <keyword>heading</keyword>
+      <keyword>hide</keyword>
+      <keyword>highlight</keyword>
+      <keyword>image</keyword>
+      <keyword>line</keyword>
+      <keyword>linebreak</keyword>
+      <keyword>link</keyword>
+      <keyword>list</keyword>
+      <keyword>lorem</keyword>
+      <keyword>luma</keyword>
+      <keyword>math</keyword>
+      <keyword>measure</keyword>
+      <keyword>metadata</keyword>
+      <keyword>move</keyword>
+      <keyword>numbering</keyword>
+      <keyword>outline</keyword>
+      <keyword>overline</keyword>
+      <keyword>pad</keyword>
+      <keyword>page</keyword>
+      <keyword>pagebreak</keyword>
+      <keyword>par</keyword>
+      <keyword>parbreak</keyword>
+      <keyword>place</keyword>
+      <keyword>polygon</keyword>
+      <keyword>query</keyword>
+      <keyword>quote</keyword>
+      <keyword>raw</keyword>
+      <keyword>rect</keyword>
+      <keyword>ref</keyword>
+      <keyword>regex</keyword>
+      <keyword>repeat</keyword>
+      <keyword>rgb</keyword>
+      <keyword>rotate</keyword>
+      <keyword>scale</keyword>
+      <keyword>smallcaps</keyword>
+      <keyword>square</keyword>
+      <keyword>stack</keyword>
+      <keyword>state</keyword>
+      <keyword>strike</keyword>
+      <keyword>stroke</keyword>
+      <keyword>strong</keyword>
+      <keyword>sub</keyword>
+      <keyword>super</keyword>
+      <keyword>sym</keyword>
+      <keyword>table</keyword>
+      <keyword>terms</keyword>
+      <keyword>text</keyword>
+      <keyword>underline</keyword>
+      <keyword>v</keyword>
+    </context>
+
+    <!-- Content block inside code mode: [...] (re-enables spell checking & prose word count) -->
+    <context id="content-block" class-disabled="no-spell-check">
+      <start>\[</start>
+      <end>\]</end>
+      <include>
+        <context ref="markup-content"/>
+      </include>
+    </context>
+
+    <!-- Code block: {...} -->
+    <context id="code-block" class="no-spell-check">
+      <start>\{</start>
+      <end>\}</end>
+      <include>
+        <context ref="code-content"/>
+      </include>
+    </context>
+
+    <!-- Parenthesized arguments / expressions: (...) -->
+    <context id="code-parens" class="no-spell-check">
+      <start>\(</start>
+      <end>\)</end>
+      <include>
+        <context ref="code-content"/>
+      </include>
+    </context>
+
+    <context id="code-function-call" class="no-spell-check">
+      <match>(\%{ident})(?=\s*[\(\[])</match>
+      <include>
+        <context sub-pattern="1" style-ref="function"/>
+      </include>
+    </context>
+
+    <!-- Code mode expressions -->
+    <context id="code-content" class="no-spell-check">
+      <include>
+        <context ref="line-comment"/>
+        <context ref="block-comment"/>
+        <context ref="string"/>
+        <context ref="raw-block"/>
+        <context ref="raw-inline"/>
+        <context ref="math-inline"/>
+        <context ref="label"/>
+        <context ref="content-block"/>
+        <context ref="code-block"/>
+        <context ref="code-parens"/>
+        <context ref="code-keywords"/>
+        <context ref="boolean"/>
+        <context ref="code-builtins"/>
+        <context ref="code-function-call"/>
+        <context ref="number"/>
+        <context style-ref="operator">
+          <match>(=&gt;|==|!=|&lt;=|&gt;=|\+=|-=|\*=|/=|\.\.|:|[+\-*/=&lt;&gt;])</match>
+        </context>
+      </include>
+    </context>
+
+    <!-- Code statement starting with #keyword (extends to newline or ;) -->
+    <context id="hash-statement" end-at-line-end="true" class="no-spell-check">
+      <start>(#)(let|set|show|import|include|context|if|for|while|return|break|continue)\b</start>
+      <end>;</end>
+      <include>
+        <context sub-pattern="1" where="start" style-ref="hash"/>
+        <context sub-pattern="2" where="start" style-ref="keyword"/>
+        <context ref="code-content"/>
+      </include>
+    </context>
+
+    <!-- Hash code block #{ ... } -->
+    <context id="hash-code-block" class="no-spell-check">
+      <start>(#)\{</start>
+      <end>\}</end>
+      <include>
+        <context sub-pattern="1" where="start" style-ref="hash"/>
+        <context ref="code-content"/>
+      </include>
+    </context>
+
+    <!-- Hash parenthesized expression #( ... ) -->
+    <context id="hash-parens" class="no-spell-check">
+      <start>(#)\(</start>
+      <end>\)</end>
+      <include>
+        <context sub-pattern="1" where="start" style-ref="hash"/>
+        <context ref="code-content"/>
+      </include>
+    </context>
+
+    <!-- Hash function call #func(...) -->
+    <context id="hash-call" class="no-spell-check">
+      <start>(#)(\%{ident}(?:\.\%{ident})*)(\()</start>
+      <end>\)</end>
+      <include>
+        <context sub-pattern="1" where="start" style-ref="hash"/>
+        <context sub-pattern="2" where="start" style-ref="function"/>
+        <context ref="code-content"/>
+      </include>
+    </context>
+
+    <!-- Hash simple variable / value: #foo, #true, #none, #foo.bar -->
+    <context id="hash-identifier" class="no-spell-check">
+      <match>(#)(\%{ident}(?:\.\%{ident})*)</match>
+      <include>
+        <context sub-pattern="1" style-ref="hash"/>
+        <context sub-pattern="2" style-ref="function"/>
+      </include>
+    </context>
+
+    <!-- Raw code blocks ```...``` -->
+    <context id="raw-block" style-ref="raw-block" class="no-spell-check">
+      <start>```[a-zA-Z0-9_+-]*</start>
+      <end>```</end>
+    </context>
+
+    <!-- Inline raw `...` -->
+    <context id="raw-inline" style-ref="raw-inline" class="no-spell-check">
+      <start>`</start>
+      <end>`</end>
+    </context>
+
+    <!-- Math mode $...$ (tagged with class="math no-spell-check" for math completion!) -->
+    <context id="math-inline" style-ref="math" class="math no-spell-check">
+      <start>\$</start>
+      <end>\$</end>
+      <include>
+        <context sub-pattern="0" where="start" style-ref="math-delim"/>
+        <context sub-pattern="0" where="end" style-ref="math-delim"/>
+        <context ref="escape"/>
+        <context ref="string"/>
+        <context ref="hash-call"/>
+        <context ref="hash-identifier"/>
+        <context style-ref="math-symbol">
+          <match>\b\%{ident}(\.\%{ident})+\b</match>
+        </context>
+        <context ref="number"/>
+        <context style-ref="operator">
+          <match>[_^&amp;/=+\-*&lt;&gt;]</match>
+        </context>
+      </include>
+    </context>
+
+    <!-- Headings: = Heading -->
+    <context id="heading" style-ref="heading" end-at-line-end="true">
+      <start>^[ \t]*=+(?=[ \t])</start>
+      <include>
+        <context ref="inline-markup"/>
+      </include>
+    </context>
+
+    <!-- Labels <foo-bar>, <smith:2024> -->
+    <context id="label" style-ref="label" class="no-spell-check">
+      <match>&lt;[_\p{L}\p{N}][_\-\.:\p{L}\p{N}]*&gt;</match>
+    </context>
+
+    <!-- References & Citations @foo-bar, @smith:2024, @knuth.1984 -->
+    <context id="reference" style-ref="reference" class="no-spell-check">
+      <match>@[_\p{L}\p{N}](?:[_\-\.:\p{L}\p{N}]*[_\-\p{L}\p{N}])?(?:\[[^\]]*\])?</match>
+    </context>
+
+    <!-- Bare URLs -->
+    <context id="url" style-ref="link" class="no-spell-check">
+      <match>https?://[^\s\)\]\}\&gt;"]+</match>
+    </context>
+
+    <!-- Non-formatting inline code/math/links shared inside strong/emphasis/prose -->
+    <context id="inline-non-prose">
+      <include>
+        <context ref="line-comment"/>
+        <context ref="block-comment"/>
+        <context ref="escape"/>
+        <context ref="raw-block"/>
+        <context ref="raw-inline"/>
+        <context ref="math-inline"/>
+        <context ref="hash-statement"/>
+        <context ref="hash-code-block"/>
+        <context ref="hash-parens"/>
+        <context ref="hash-call"/>
+        <context ref="hash-identifier"/>
+        <context ref="label"/>
+        <context ref="reference"/>
+        <context ref="url"/>
+      </include>
+    </context>
+
+    <!-- Strong *bold* -->
+    <context id="strong" style-ref="strong">
+      <start>(?&lt;!\w)\*(?=\S)</start>
+      <end>(?&lt;=\S)\*(?!\w)|(?=\n[ \t]*\n)</end>
+      <include>
+        <context ref="inline-non-prose"/>
+        <context ref="emphasis"/>
+      </include>
+    </context>
+
+    <!-- Emphasis _italic_ -->
+    <context id="emphasis" style-ref="emphasis">
+      <start>(?&lt;!\w)_(?=\S)</start>
+      <end>(?&lt;=\S)_(?!\w)|(?=\n[ \t]*\n)</end>
+      <include>
+        <context ref="inline-non-prose"/>
+        <context ref="strong"/>
+      </include>
+    </context>
+
+    <!-- List and Term markers -->
+    <context id="list-marker" style-ref="list-marker" class="no-spell-check">
+      <match>^[ \t]*([-+]|[0-9]+\.)(?=[ \t])</match>
+    </context>
+
+    <context id="term-marker" style-ref="term-marker">
+      <match>^[ \t]*(/)[ \t]+([^:\n]+)(:)</match>
+      <include>
+        <context sub-pattern="1" style-ref="list-marker" class="no-spell-check"/>
+        <context sub-pattern="2" style-ref="strong"/>
+        <context sub-pattern="3" style-ref="list-marker" class="no-spell-check"/>
+      </include>
+    </context>
+
+    <!-- Inline markup elements -->
+    <context id="inline-markup">
+      <include>
+        <context ref="inline-non-prose"/>
+        <context ref="strong"/>
+        <context ref="emphasis"/>
+      </include>
+    </context>
+
+    <!-- Full markup context -->
+    <context id="markup-content">
+      <include>
+        <context ref="heading"/>
+        <context ref="term-marker"/>
+        <context ref="list-marker"/>
+        <context ref="inline-markup"/>
+      </include>
+    </context>
+
+    <!-- Root context -->
+    <context id="typst">
+      <include>
+        <context ref="markup-content"/>
+      </include>
+    </context>
+  </definitions>
+</language>

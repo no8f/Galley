@@ -1,0 +1,47 @@
+sources = files(
+  'main.vala',
+  'application.vala',
+  'window.vala',
+  'docs-pane.vala',
+  'preview-pane.vala',
+  'recent-files-popover.vala',
+  'resource-manager.vala',
+  'resources-popover.vala',
+  'multi-spell-checker.vala',
+  'spell-language-popover.vala',
+  'text-stats.vala',
+  'preferences-dialog.vala',
+  'typst-compiler.vala',
+  'typst-completion-provider.vala',
+)
+
+executable(
+  'galley',
+  sources,
+  app_resources,
+  pps_doc_vapi,
+  pps_view_vapi,
+  dependencies: [
+    gio_dep,
+    gmodule_dep,
+    gtk_dep,
+    adw_dep,
+    gtksource_dep,
+    spelling_dep,
+    webkit_dep,
+    pps_doc_dep,
+    pps_view_dep,
+    meson.get_compiler('c').find_library('m', required: false),
+  ],
+  vala_args: [
+    '--target-glib=2.74',
+    '--vapidir=' + meson.current_source_dir(),
+    '--vapidir=' + vapi_builddir,
+    '--pkg=config',
+  ],
+  c_args: [
+    '-I' + meson.project_build_root(),
+    '-DI_KNOW_THE_PAPERS_LIBS_ARE_UNSTABLE_AND_HAVE_TALKED_WITH_THE_AUTHORS',
+  ],
+  install: true,
+)

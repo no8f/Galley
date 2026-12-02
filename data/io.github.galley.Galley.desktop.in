@@ -1,0 +1,13 @@
+[Desktop Entry]
+Name=Galley
+GenericName=Typst Document Editor
+Comment=Write and typeset Typst documents with live PDF preview
+Exec=galley %U
+Icon=@APP_ID@
+Terminal=false
+Type=Application
+Categories=Office;Publishing;TextEditor;GTK;GNOME;
+Keywords=Galley;Typst;Typesetting;LaTeX;Document;PDF;Markup;Bibliography;Editor;
+MimeType=text/x-typst;text/typst;
+StartupNotify=true
+DBusActivatable=false

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>@APP_ID@</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+
+  <name>Galley</name>
+  <summary>Typeset Typst documents side-by-side with live PDF preview</summary>
+
+  <developer id="io.github.galley">
+    <name>Galley Contributors</name>
+  </developer>
+
+  <url type="homepage">https://typst.app</url>
+
+  <branding>
+    <color type="primary" scheme_preference="light">#8fd4dd</color>
+    <color type="primary" scheme_preference="dark">#1c5b6e</color>
+  </branding>
+
+  <description>
+    <p>
+      Galley is a native GNOME split-view editor for Typst documents, named after the printer's galley proof.
+      Browse official Typst documentation on the left, edit markup in the center, and inspect a live-rendered PDF proof on the right.
+    </p>
+    <p>Features:</p>
+    <ul>
+      <li>Resizable and adaptive 3-pane Libadwaita layout following GNOME Human Interface Guidelines</li>
+      <li>Built-in Typst documentation browser powered by WebKitGTK 6</li>
+      <li>Typst syntax highlighting and prose-only word counting powered by GtkSourceView 5</li>
+      <li>Interactive auto-completion for Typst functions, snippets, math symbols, labels, and BibTeX / Hayagriva citations</li>
+      <li>External resource manager for project images and citation sources</li>
+      <li>Simultaneous multi-language spell checking powered by libspelling</li>
+      <li>Hardware-accelerated live PDF preview powered by GNOME Papers with inline diagnostics and PDF export</li>
+    </ul>
+  </description>
+
+  <launchable type="desktop-id">@APP_ID@.desktop</launchable>
+
+  <content_rating type="oars-1.1" />
+
+  <requires>
+    <display_length compare="ge">360</display_length>
+  </requires>
+
+  <recommends>
+    <control>keyboard</control>
+    <control>pointing</control>
+  </recommends>
+
+  <releases>
+    <release version="0.1.0" date="2026-12-02">
+      <description>
+        <p>Initial release of Galley with 3-pane split view, live PDF preview, external resource and citation management, multi-language spell checking, and prose word count.</p>
+      </description>
+    </release>
+  </releases>
+</component>

@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <!-- Metal galley tray front lip gradient (GNOME Dark palette) -->
+    <linearGradient id="tray-lip" x1="12" y1="108" x2="116" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#241f31"/>
+      <stop offset="0.06" stop-color="#5e5c64"/>
+      <stop offset="0.14" stop-color="#3d3846"/>
+      <stop offset="0.86" stop-color="#3d3846"/>
+      <stop offset="0.94" stop-color="#5e5c64"/>
+      <stop offset="1" stop-color="#241f31"/>
+    </linearGradient>
+
+    <!-- Metal galley tray top face -->
+    <linearGradient id="tray-body" x1="64" y1="12" x2="64" y2="114" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5e5c64"/>
+      <stop offset="1" stop-color="#3d3846"/>
+    </linearGradient>
+
+    <!-- Left Typst source well -->
+    <linearGradient id="editor-well" x1="40" y1="20" x2="40" y2="106" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1e1b29"/>
+      <stop offset="1" stop-color="#292438"/>
+    </linearGradient>
+
+    <!-- Crisp galley proof paper sheet -->
+    <linearGradient id="proof-sheet" x1="88" y1="18" x2="88" y2="106" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f6f5f4"/>
+    </linearGradient>
+
+    <!-- Typst signature teal-to-blue ink badge -->
+    <linearGradient id="typst-ink" x1="74" y1="26" x2="104" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#239dad"/>
+      <stop offset="1" stop-color="#1a5fb4"/>
+    </linearGradient>
+
+    <!-- Brass composing rule / nib ferrule -->
+    <linearGradient id="brass-nib" x1="56" y1="74" x2="72" y2="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f9f06b"/>
+      <stop offset="0.55" stop-color="#f5c211"/>
+      <stop offset="1" stop-color="#e5a50a"/>
+    </linearGradient>
+
+    <!-- Subtle ambient ground shadow -->
+    <radialGradient id="drop-shadow" cx="64" cy="115" r="54" gradientTransform="matrix(1 0 0 0.14 0 99)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#000000" stop-opacity="0.28"/>
+      <stop offset="0.78" stop-color="#000000" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Ground shadow within 128x128 bounds -->
+  <ellipse cx="64" cy="115" rx="52" ry="6" fill="url(#drop-shadow)"/>
+
+  <!-- Galley tray front extruded 3D lip -->
+  <rect x="12" y="20" width="104" height="98" rx="14" fill="url(#tray-lip)"/>
+
+  <!-- Galley tray main body -->
+  <rect x="12" y="12" width="104" height="102" rx="14" fill="url(#tray-body)"/>
+
+  <!-- Top rim specular highlight -->
+  <path d="M 26 13 H 102 C 109.2 13 115 18.8 115 26 V 27 C 115 19.8 109.2 14 102 14 H 26 C 18.8 14 13 19.8 13 27 V 26 C 13 18.8 18.8 13 26 13 Z" fill="#ffffff" fill-opacity="0.16"/>
+
+  <!-- Recessed tray interior bed -->
+  <rect x="17" y="17" width="94" height="92" rx="10" fill="#1b1824"/>
+
+  <!-- Left Pane: Typst Markup Editor Well -->
+  <rect x="19" y="19" width="43" height="88" rx="8" fill="url(#editor-well)"/>
+
+  <!-- Typst `#` markup lines in GNOME palette -->
+  <!-- Heading `= Galley` -->
+  <rect x="25" y="28" width="6" height="4" rx="2" fill="#239dad"/>
+  <rect x="34" y="28" width="21" height="4" rx="2" fill="#99c1f1"/>
+
+  <!-- Function call `#set page(...)` -->
+  <rect x="25" y="39" width="14" height="4" rx="2" fill="#dc8add"/>
+  <rect x="42" y="39" width="13" height="4" rx="2" fill="#8ff0a4"/>
+
+  <!-- Prose lines -->
+  <rect x="25" y="50" width="29" height="4" rx="2" fill="#deddda" fill-opacity="0.72"/>
+  <rect x="25" y="59" width="23" height="4" rx="2" fill="#deddda" fill-opacity="0.72"/>
+
+  <!-- Math block `$ ... $` -->
+  <rect x="25" y="70" width="5" height="4" rx="2" fill="#f8e45c"/>
+  <rect x="33" y="70" width="18" height="4" rx="2" fill="#ffbe6f"/>
+  <rect x="53" y="70" width="4" height="4" rx="2" fill="#f8e45c"/>
+
+  <!-- Citation `@ref` & body -->
+  <rect x="25" y="81" width="15" height="4" rx="2" fill="#62a0ea"/>
+  <rect x="43" y="81" width="12" height="4" rx="2" fill="#deddda" fill-opacity="0.72"/>
+  <rect x="25" y="90" width="24" height="4" rx="2" fill="#deddda" fill-opacity="0.55"/>
+
+  <!-- Right Pane: Galley Proof Sheet (extruded bottom edge + crisp top sheet) -->
+  <rect x="65" y="21" width="44" height="86" rx="8" fill="#c0bfbc"/>
+  <rect x="65" y="19" width="44" height="85" rx="8" fill="url(#proof-sheet)"/>
+
+  <!-- Printer's registration crop marks on the galley proof -->
+  <path d="M 70 25 H 74 M 70 25 V 29 M 104 25 H 100 M 104 25 V 29" stroke="#9a9996" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Typeset header badge with crisp Typst/Galley monogram -->
+  <rect x="72" y="30" width="30" height="26" rx="6" fill="url(#typst-ink)"/>
+  <!-- Stylized Typst 't' / Galley proof glyph in white -->
+  <path d="M 84.5 34.5 H 88.5 V 39 H 93.5 V 42.2 H 88.5 V 48.2 C 88.5 49.9 89.4 50.6 91.2 50.6 H 93.5 V 53.6 H 90.4 C 86.4 53.6 84.5 51.7 84.5 47.7 V 42.2 H 81 V 39 H 84.5 Z" fill="#ffffff"/>
+
+  <!-- Typeset proof lines & two-column block on the galley sheet -->
+  <rect x="72" y="63" width="30" height="3.5" rx="1.75" fill="#3d3846"/>
+  <rect x="72" y="70" width="30" height="3" rx="1.5" fill="#9a9996"/>
+  <rect x="72" y="76" width="22" height="3" rx="1.5" fill="#9a9996"/>
+
+  <!-- Figure / formula callout box on the proof sheet -->
+  <rect x="72" y="84" width="13" height="12" rx="3" fill="#239dad" fill-opacity="0.18"/>
+  <rect x="88" y="85" width="14" height="3" rx="1.5" fill="#9a9996"/>
+  <rect x="88" y="91" width="10" height="3" rx="1.5" fill="#c0bfbc"/>
+
+  <!-- Center Brass Galley Composing Clasp / Fountain Nib bridging code -> proof -->
+  <circle cx="63.5" cy="62" r="9.5" fill="#1b1824" fill-opacity="0.45"/>
+  <circle cx="63.5" cy="61" r="8.5" fill="url(#brass-nib)"/>
+  <path d="M 60.5 61 H 66.5 M 64.2 58.3 L 67 61 L 64.2 63.7" fill="none" stroke="#241f31" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,483 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.14"/>
+  <requires lib="Adw" version="1.8"/>
+  <requires lib="GtkSource" version="5.0"/>
+
+  <menu id="primary_menu">
+    <section>
+      <item>
+        <attribute name="label" translatable="yes">_New Document</attribute>
+        <attribute name="action">win.new</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">_Open…</attribute>
+        <attribute name="action">win.open</attribute>
+      </item>
+    </section>
+    <section>
+      <item>
+        <attribute name="label" translatable="yes">_Save</attribute>
+        <attribute name="action">win.save</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">Save _As…</attribute>
+        <attribute name="action">win.save-as</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">_Export PDF…</attribute>
+        <attribute name="action">win.export-pdf</attribute>
+      </item>
+    </section>
+    <section>
+      <item>
+        <attribute name="label" translatable="yes">External _Resources</attribute>
+        <attribute name="action">win.resources</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">_Find and Replace</attribute>
+        <attribute name="action">win.replace</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">Show _Documentation</attribute>
+        <attribute name="action">win.toggle-docs</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">Show _Live Preview</attribute>
+        <attribute name="action">win.toggle-preview</attribute>
+      </item>
+    </section>
+    <section>
+      <item>
+        <attribute name="label" translatable="yes">_Preferences</attribute>
+        <attribute name="action">app.preferences</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">_Keyboard Shortcuts</attribute>
+        <attribute name="action">app.shortcuts</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">_About Galley</attribute>
+        <attribute name="action">app.about</attribute>
+      </item>
+    </section>
+  </menu>
+
+  <template class="GalleyWindow" parent="AdwApplicationWindow">
+    <property name="title" translatable="yes">Galley</property>
+    <property name="default-width">1400</property>
+    <property name="default-height">820</property>
+    <property name="width-request">360</property>
+    <property name="height-request">320</property>
+
+    <child>
+      <object class="AdwBreakpoint">
+        <condition>max-width: 900sp</condition>
+        <setter object="multi_layout" property="layout-name">narrow</setter>
+      </object>
+    </child>
+
+    <property name="content">
+      <object class="AdwToastOverlay" id="toast_overlay">
+        <property name="child">
+          <object class="AdwMultiLayoutView" id="multi_layout">
+            <!-- Wide layout: user-resizable 3-pane horizontal GtkPaned (Docs | Editor | Preview) -->
+            <child>
+              <object class="AdwLayout">
+                <property name="name">wide</property>
+                <property name="content">
+                  <object class="GtkPaned" id="docs_paned">
+                    <property name="orientation">horizontal</property>
+                    <property name="resize-start-child">False</property>
+                    <property name="resize-end-child">True</property>
+                    <property name="shrink-start-child">False</property>
+                    <property name="shrink-end-child">False</property>
+                    <property name="wide-handle">False</property>
+                    <property name="start-child">
+                      <object class="AdwLayoutSlot">
+                        <property name="id">docs</property>
+                      </object>
+                    </property>
+                    <property name="end-child">
+                      <object class="GtkPaned" id="paned">
+                        <property name="orientation">horizontal</property>
+                        <property name="resize-start-child">True</property>
+                        <property name="resize-end-child">True</property>
+                        <property name="shrink-start-child">False</property>
+                        <property name="shrink-end-child">False</property>
+                        <property name="wide-handle">False</property>
+                        <property name="start-child">
+                          <object class="AdwLayoutSlot">
+                            <property name="id">editor</property>
+                          </object>
+                        </property>
+                        <property name="end-child">
+                          <object class="AdwLayoutSlot">
+                            <property name="id">preview</property>
+                          </object>
+                        </property>
+                      </object>
+                    </property>
+                  </object>
+                </property>
+              </object>
+            </child>
+
+            <!-- Narrow layout: adaptive Libadwaita start & end overlay drawers -->
+            <child>
+              <object class="AdwLayout">
+                <property name="name">narrow</property>
+                <property name="content">
+                  <object class="AdwOverlaySplitView" id="narrow_docs_split_view">
+                    <property name="collapsed">True</property>
+                    <property name="sidebar-position">start</property>
+                    <property name="sidebar-width-fraction">0.85</property>
+                    <property name="min-sidebar-width">280</property>
+                    <property name="max-sidebar-width">560</property>
+                    <property name="pin-sidebar">True</property>
+                    <property name="show-sidebar">False</property>
+                    <property name="sidebar">
+                      <object class="AdwLayoutSlot">
+                        <property name="id">docs</property>
+                      </object>
+                    </property>
+                    <property name="content">
+                      <object class="AdwOverlaySplitView" id="narrow_split_view">
+                        <property name="collapsed">True</property>
+                        <property name="sidebar-position">end</property>
+                        <property name="sidebar-width-fraction">0.85</property>
+                        <property name="min-sidebar-width">300</property>
+                        <property name="max-sidebar-width">640</property>
+                        <property name="pin-sidebar">True</property>
+                        <property name="show-sidebar">False</property>
+                        <property name="content">
+                          <object class="AdwLayoutSlot">
+                            <property name="id">editor</property>
+                          </object>
+                        </property>
+                        <property name="sidebar">
+                          <object class="AdwLayoutSlot">
+                            <property name="id">preview</property>
+                          </object>
+                        </property>
+                      </object>
+                    </property>
+                  </object>
+                </property>
+              </object>
+            </child>
+
+            <!-- Shared documentation left pane -->
+            <child type="docs">
+              <object class="GalleyDocsPane" id="docs_pane"/>
+            </child>
+
+            <!-- Shared editor center pane -->
+            <child type="editor">
+              <object class="AdwToolbarView" id="editor_toolbar_view">
+                <property name="width-request">300</property>
+                <child type="top">
+                  <object class="AdwHeaderBar" id="editor_header_bar">
+                    <property name="show-start-title-buttons">False</property>
+                    <property name="show-end-title-buttons">False</property>
+
+                    <child type="start">
+                      <object class="GtkToggleButton" id="docs_toggle_button">
+                        <property name="icon-name">sidebar-show-symbolic</property>
+                        <property name="active">True</property>
+                        <property name="tooltip-text" translatable="yes">Toggle Typst Documentation (F1)</property>
+                      </object>
+                    </child>
+
+                    <child type="start">
+                      <object class="AdwSplitButton" id="open_button">
+                        <property name="icon-name">document-open-symbolic</property>
+                        <property name="action-name">win.open</property>
+                        <property name="tooltip-text" translatable="yes">Open Document (Ctrl+O)</property>
+                        <property name="dropdown-tooltip" translatable="yes">Recent Documents</property>
+                      </object>
+                    </child>
+
+                    <child type="start">
+                      <object class="GtkButton" id="save_button">
+                        <property name="icon-name">document-save-symbolic</property>
+                        <property name="action-name">win.save</property>
+                        <property name="tooltip-text" translatable="yes">Save Document (Ctrl+S)</property>
+                      </object>
+                    </child>
+
+                    <child type="start">
+                      <object class="GtkMenuButton" id="resources_button">
+                        <property name="icon-name">insert-object-symbolic</property>
+                        <property name="tooltip-text" translatable="yes">External Resources — Images &amp; Citations (Ctrl+Shift+R)</property>
+                      </object>
+                    </child>
+
+                    <property name="title-widget">
+                      <object class="AdwWindowTitle" id="window_title">
+                        <property name="title" translatable="yes">Untitled.typ</property>
+                        <property name="subtitle" translatable="yes">Draft</property>
+                      </object>
+                    </property>
+
+                    <child type="end">
+                      <object class="GtkMenuButton" id="primary_menu_button">
+                        <property name="icon-name">open-menu-symbolic</property>
+                        <property name="menu-model">primary_menu</property>
+                        <property name="primary">True</property>
+                        <property name="tooltip-text" translatable="yes">Main Menu</property>
+                      </object>
+                    </child>
+
+                    <child type="end">
+                      <object class="GtkToggleButton" id="preview_toggle_button">
+                        <property name="icon-name">sidebar-show-right-symbolic</property>
+                        <property name="active">True</property>
+                        <property name="tooltip-text" translatable="yes">Toggle Live Preview (F9)</property>
+                      </object>
+                    </child>
+
+                    <child type="end">
+                      <object class="GtkToggleButton" id="search_toggle_button">
+                        <property name="icon-name">edit-find-symbolic</property>
+                        <property name="tooltip-text" translatable="yes">Find (Ctrl+F)</property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+
+                <child type="top">
+                  <object class="GtkRevealer" id="search_revealer">
+                    <property name="transition-type">slide-down</property>
+                    <property name="reveal-child">False</property>
+                    <child>
+                      <object class="GtkBox">
+                        <property name="orientation">vertical</property>
+                        <property name="spacing">6</property>
+                        <style>
+                          <class name="search-bar"/>
+                        </style>
+
+                        <child>
+                          <object class="GtkBox">
+                            <property name="orientation">horizontal</property>
+                            <property name="spacing">6</property>
+
+                            <child>
+                              <object class="GtkSearchEntry" id="search_entry">
+                                <property name="hexpand">True</property>
+                                <property name="placeholder-text" translatable="yes">Find…</property>
+                              </object>
+                            </child>
+
+                            <child>
+                              <object class="GtkLabel" id="search_match_label">
+                                <property name="visible">False</property>
+                                <style>
+                                  <class name="dim-label"/>
+                                  <class name="numeric"/>
+                                </style>
+                              </object>
+                            </child>
+
+                            <child>
+                              <object class="GtkBox">
+                                <style>
+                                  <class name="linked"/>
+                                </style>
+                                <child>
+                                  <object class="GtkButton" id="search_prev_button">
+                                    <property name="icon-name">go-up-symbolic</property>
+                                    <property name="tooltip-text" translatable="yes">Previous Match (Shift+Enter)</property>
+                                  </object>
+                                </child>
+                                <child>
+                                  <object class="GtkButton" id="search_next_button">
+                                    <property name="icon-name">go-down-symbolic</property>
+                                    <property name="tooltip-text" translatable="yes">Next Match (Enter)</property>
+                                  </object>
+                                </child>
+                              </object>
+                            </child>
+
+                            <child>
+                              <object class="GtkToggleButton" id="search_case_button">
+                                <property name="label">Aa</property>
+                                <property name="tooltip-text" translatable="yes">Match Case</property>
+                              </object>
+                            </child>
+
+                            <child>
+                              <object class="GtkToggleButton" id="search_regex_button">
+                                <property name="label">.*</property>
+                                <property name="tooltip-text" translatable="yes">Regular Expression</property>
+                              </object>
+                            </child>
+
+                            <child>
+                              <object class="GtkToggleButton" id="replace_toggle_button">
+                                <property name="icon-name">edit-find-replace-symbolic</property>
+                                <property name="tooltip-text" translatable="yes">Show Replace</property>
+                              </object>
+                            </child>
+
+                            <child>
+                              <object class="GtkButton" id="search_close_button">
+                                <property name="icon-name">window-close-symbolic</property>
+                                <property name="tooltip-text" translatable="yes">Close Search (Esc)</property>
+                                <style>
+                                  <class name="flat"/>
+                                </style>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+
+                        <child>
+                          <object class="GtkRevealer" id="replace_revealer">
+                            <property name="reveal-child" bind-source="replace_toggle_button" bind-property="active" bind-flags="sync-create"/>
+                            <child>
+                              <object class="GtkBox">
+                                <property name="orientation">horizontal</property>
+                                <property name="spacing">6</property>
+
+                                <child>
+                                  <object class="GtkEntry" id="replace_entry">
+                                    <property name="hexpand">True</property>
+                                    <property name="placeholder-text" translatable="yes">Replace with…</property>
+                                  </object>
+                                </child>
+
+                                <child>
+                                  <object class="GtkButton" id="replace_button">
+                                    <property name="label" translatable="yes">Replace</property>
+                                  </object>
+                                </child>
+
+                                <child>
+                                  <object class="GtkButton" id="replace_all_button">
+                                    <property name="label" translatable="yes">Replace All</property>
+                                  </object>
+                                </child>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+
+                <property name="content">
+                  <object class="GtkScrolledWindow" id="editor_scroll">
+                    <property name="hexpand">True</property>
+                    <property name="vexpand">True</property>
+                    <property name="child">
+                      <object class="GtkSourceView" id="source_view">
+                        <property name="show-line-numbers">True</property>
+                        <property name="auto-indent">True</property>
+                        <property name="smart-backspace">True</property>
+                        <property name="highlight-current-line">True</property>
+                        <property name="enable-snippets">True</property>
+                        <property name="monospace">True</property>
+                        <property name="tab-width">2</property>
+                        <property name="insert-spaces-instead-of-tabs">True</property>
+                        <property name="wrap-mode">word-char</property>
+                        <property name="left-margin">14</property>
+                        <property name="right-margin">14</property>
+                        <property name="top-margin">12</property>
+                        <property name="bottom-margin">18</property>
+                        <style>
+                          <class name="editor-view"/>
+                        </style>
+                      </object>
+                    </property>
+                  </object>
+                </property>
+
+                <child type="bottom">
+                  <object class="GtkBox" id="editor_statusbar">
+                    <property name="orientation">horizontal</property>
+                    <property name="spacing">12</property>
+                    <style>
+                      <class name="editor-statusbar"/>
+                    </style>
+
+                    <child>
+                      <object class="GtkLabel" id="word_count_label">
+                        <property name="label" translatable="yes">0 words</property>
+                        <property name="xalign">0</property>
+                        <property name="tooltip-text" translatable="yes">Text words (excludes Typst code, variables, function calls, math, and comments)</property>
+                        <style>
+                          <class name="caption"/>
+                          <class name="numeric"/>
+                        </style>
+                      </object>
+                    </child>
+
+                    <child>
+                      <object class="GtkLabel" id="cursor_pos_label">
+                        <property name="label" translatable="yes">Ln 1, Col 1</property>
+                        <property name="xalign">0</property>
+                        <style>
+                          <class name="caption"/>
+                          <class name="dim-label"/>
+                          <class name="numeric"/>
+                        </style>
+                      </object>
+                    </child>
+
+                    <child>
+                      <object class="GtkBox">
+                        <property name="hexpand">True</property>
+                      </object>
+                    </child>
+
+                    <child>
+                      <object class="GtkMenuButton" id="spell_menu_button">
+                        <property name="direction">up</property>
+                        <property name="always-show-arrow">True</property>
+                        <property name="tooltip-text" translatable="yes">Select Spell Check Languages</property>
+                        <style>
+                          <class name="flat"/>
+                          <class name="statusbar-button"/>
+                        </style>
+                        <property name="child">
+                          <object class="GtkBox">
+                            <property name="orientation">horizontal</property>
+                            <property name="spacing">6</property>
+                            <child>
+                              <object class="GtkImage">
+                                <property name="icon-name">tools-check-spelling-symbolic</property>
+                                <property name="pixel-size">14</property>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="GtkLabel" id="spell_status_label">
+                                <property name="label" translatable="yes">Spelling</property>
+                                <property name="ellipsize">end</property>
+                                <property name="max-width-chars">24</property>
+                                <style>
+                                  <class name="caption"/>
+                                </style>
+                              </object>
+                            </child>
+                          </object>
+                        </property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+              </object>
+            </child>
+
+            <!-- Shared live preview right pane -->
+            <child type="preview">
+              <object class="GalleyPreviewPane" id="preview_pane"/>
+            </child>
+          </object>
+        </property>
+      </object>
+    </property>
+  </template>
+</interface>

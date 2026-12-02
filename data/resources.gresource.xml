@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gresources>
+  <gresource prefix="/io/github/galley/Galley">
+    <file preprocess="xml-stripblanks">ui/window.ui</file>
+    <file preprocess="xml-stripblanks">ui/preferences-dialog.ui</file>
+    <file preprocess="xml-stripblanks">ui/shortcuts-dialog.ui</file>
+    <file>style.css</file>
+    <file>language-specs/typst.lang</file>
+    <file>snippets/typst.snippets</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/apps/io.github.galley.Galley.svg">icons/hicolor/scalable/apps/io.github.galley.Galley.svg</file>
+    <file preprocess="xml-stripblanks" alias="icons/symbolic/apps/io.github.galley.Galley-symbolic.svg">icons/hicolor/symbolic/apps/io.github.galley.Galley-symbolic.svg</file>
+  </gresource>
+</gresources>

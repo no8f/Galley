@@ -1,0 +1,204 @@
+.search-bar {
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--headerbar-bg-color);
+}
+
+.editor-view {
+  padding-top: 8px;
+  padding-bottom: 16px;
+}
+
+.editor-statusbar {
+  padding: 2px 8px 2px 14px;
+  min-height: 28px;
+  border-top: 1px solid var(--border-color);
+  background-color: var(--headerbar-bg-color);
+}
+
+.statusbar-button,
+.statusbar-button > button {
+  min-height: 24px;
+  padding: 1px 8px;
+  border-radius: 6px;
+}
+
+.page-indicator {
+  font-variant-numeric: tabular-nums;
+  min-width: 54px;
+}
+
+.docs-pane {
+  background-color: var(--sidebar-bg-color);
+}
+
+.preview-pane {
+  background-color: var(--sidebar-bg-color);
+}
+
+.preview-canvas {
+  background-color: var(--sidebar-bg-color);
+}
+
+.recent-files-list {
+  background: transparent;
+}
+
+.recent-files-list > row {
+  border-radius: 9px;
+  margin: 1px 0;
+}
+
+.recent-files-list > row:hover {
+  background-color: color-mix(in srgb, currentColor 7%, transparent);
+}
+
+.recent-files-list > row:active {
+  background-color: color-mix(in srgb, currentColor 14%, transparent);
+}
+
+.resource-thumb {
+  border-radius: 6px;
+  background-color: color-mix(in srgb, currentColor 7%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 10%, transparent);
+}
+
+.citation-key {
+  color: var(--accent-color);
+  font-weight: 600;
+}
+
+/* GtkSourceAssistant's CSS name is reset to `popover` at startup so completion
+   and hover popups inherit Libadwaita's popover chrome and ~/.config/gtk-4.0/gtk.css
+   natively. Both the outer `popover` node and `> contents` must carry non-zero
+   min-width/min-height: when GtkSourceAssistant hides after the 1st completion,
+   its inner child is hidden on reopen until after GtkPopover maps, which otherwise
+   triggers `gdk_popup_present: assertion 'width > 0' failed` and leaves the
+   popover stuck unmapped (`visible=true, mapped=false`) on subsequent opens. */
+popover.completion,
+popover.completion > contents,
+GtkSourceAssistant.completion,
+GtkSourceAssistant.completion > contents {
+  min-width: 240px;
+  min-height: 36px;
+}
+
+popover.completion-info,
+popover.completion-info > contents,
+GtkSourceAssistant.completion-info,
+GtkSourceAssistant.completion-info > contents {
+  min-width: 160px;
+  min-height: 24px;
+}
+
+popover.informative,
+popover.informative > contents,
+GtkSourceAssistant.informative,
+GtkSourceAssistant.informative > contents {
+  min-width: 120px;
+  min-height: 24px;
+}
+
+popover.completion list {
+  background: transparent;
+  color: inherit;
+  margin: 0;
+  padding: 0;
+}
+
+popover.completion list row {
+  border-radius: 7px;
+  padding: 2px 6px;
+  margin: 1px 0;
+  box-shadow: none;
+  transition: background-color 150ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+popover.completion list row:not(:selected):not(:hover),
+popover.completion list row cell {
+  background: transparent;
+}
+
+popover.completion list row:hover:not(:selected) {
+  background-color: color-mix(in srgb, currentColor 7%, transparent);
+}
+
+@media (prefers-contrast: more) {
+  popover.completion list row:hover:not(:selected) {
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor var(--border-opacity), transparent);
+  }
+}
+
+popover.completion list row:selected,
+popover.completion list row:selected:not(:backdrop) {
+  background-color: var(--accent-bg-color);
+  color: var(--accent-fg-color);
+}
+
+popover.completion list row.group-leader {
+  border-top: 1px solid var(--border-color);
+}
+
+popover.completion list row cell.icon {
+  padding: 4px 6px 4px 2px;
+  min-width: 16px;
+  min-height: 16px;
+}
+
+popover.completion list row cell.typed-text {
+  margin-left: 6px;
+  margin-right: 6px;
+  min-height: 26px;
+}
+
+popover.completion list row cell.after {
+  margin-right: 6px;
+}
+
+popover.completion list row cell.before {
+  opacity: 0.65;
+}
+
+popover.completion list row box.more button,
+popover.completion list row box.more button image {
+  margin: 0;
+  padding: 0;
+}
+
+popover.completion box.details {
+  background-color: transparent;
+  border-top: 1px solid var(--border-color);
+  margin-top: 6px;
+  padding: 4px 4px 0 4px;
+}
+
+popover.completion box.details cell {
+  margin-left: 6px;
+  margin-bottom: 2px;
+  opacity: 0.75;
+}
+
+popover.completion box.details button.flat {
+  border-radius: 6px;
+  min-height: 24px;
+  margin: 2px 0;
+  padding: 2px 8px;
+}
+
+popover.informative image {
+  margin-right: 8px;
+  min-width: 16px;
+  min-height: 16px;
+}
+
+popover.informative.error image {
+  color: var(--error-color);
+}
+
+popover.informative.warning image {
+  color: var(--warning-color);
+}
+
+popover.informative.other image {
+  color: var(--success-color);
+}
